@@ -37,8 +37,10 @@
     border: 1px solid #cfd5e2;
     border-radius: 6px;
     box-shadow: 0 1px 0 #cfd5e2, 0 8px 24px rgba(27, 42, 155, 0.06);
+    overflow-x: auto;
+    overflow-y: hidden;
   }
-  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg { display: block; overflow: visible; }
   svg text { font-family: var(--font); fill: var(--ink); }
 
   .rule { stroke: var(--rule); stroke-width: 1; }
@@ -140,13 +142,15 @@
   const fmtDate = d => new Date(2026, 10, d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
 
   function render() {
-    const W = Math.max(300, sheet.clientWidth);
-    const H = Math.round(Math.min(Math.max(W * 1.05, 440), 700));
-    const small = W < 520;
+    const box = Math.max(300, sheet.clientWidth);
+    const H = Math.round(Math.min(Math.max(box * 1.05, 440), 700));
+    const small = box < 520;
     const m = { top: 48, right: small ? 14 : 28, bottom: 72, left: small ? 42 : 56 };
     const fs = small ? 13 : 17;
+    const MIN_STEP = 40; //Minimum pixels between day and columns
+    const W = Math.max(box, m.left + m.right + MIN_STEP * (data.length + 0.2));
 
-    svg.attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
+    svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H);
     svg.selectAll("*").remove();
 
     const x = d3.scalePoint().domain(data.map(d => d.day)).range([m.left, W - m.right]).padding(0.6);
