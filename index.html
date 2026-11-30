@@ -27,7 +27,7 @@
     font-family: var(--font);
     padding: 24px 16px 40px;
   }
-  main { max-width: 760px; margin: 0 auto; }
+  main { max-width: 1280px; margin: 0 auto; }
   h1 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; margin: 0 0 2px; line-height: 1.2; }
   .sub { margin: 0 0 16px; color: var(--ink-soft); font-size: 1.05rem; }
 
@@ -148,7 +148,7 @@
     const m = { top: 48, right: small ? 14 : 28, bottom: 72, left: small ? 42 : 56 };
     const fs = small ? 13 : 17;
     const MIN_STEP = 40; //Minimum pixels between day and columns
-    const W = Math.max(box, m.left + m.right + MIN_STEP * (data.length + 0.2));
+    const W = Math.max(300, sheet.clientWidth);
 
     svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H);
     svg.selectAll("*").remove();
